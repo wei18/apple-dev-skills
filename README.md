@@ -22,7 +22,7 @@ Inside a Claude Code session, run:
 ```
 /plugin marketplace add wei18/apple-dev-skills
 /plugin install apple-dev-skills@apple-dev-skills          # 28 Apple/Swift skills
-/plugin install collaboration-skills@apple-dev-skills      # 12 harness-engineering skills
+/plugin install collaboration-skills@apple-dev-skills      # 13 harness-engineering skills
 ```
 
 Each install opens a details pane — pick **User** scope. The form is `plugin@marketplace`;
@@ -43,14 +43,14 @@ Then just describe the task:
 To force one, use its slash command: `/apple-dev-skills:swift6-concurrency`. `/skills` lists
 what is installed and which plugin each skill came from.
 
-> Installing both plugins loads all 40 first-party descriptions — over 5,000 tokens, roughly 3×
+> Installing both plugins loads all 41 first-party descriptions — over 5,000 tokens, roughly 3×
 > the default 1% skill-listing budget (2,000 tokens on a 200k-context model) — before any
 > externals. The skill-listing budget is 1% of the context window (~10,000 tokens on a
 > 1M-context model, where the two first-party plugins alone fit — but externals and your own
 > skills share that same budget); when it overflows, Claude
 > Code drops descriptions starting with the skills you invoke least; in practice that tends
 > to mean freshly installed ones, which have no invocation history yet. Run `/doctor` to check the listing's cost, then raise `skillListingBudgetFraction`
-> (e.g. `0.04` on a 200k-context model — these 40 names + descriptions alone need just over
+> (e.g. `0.04` on a 200k-context model — these 41 names + descriptions alone need just over
 > `0.03`) if it's tight, or disable plugins you don't use via `/plugin`.
 
 ## Catalog
@@ -108,7 +108,7 @@ dispatch it by name: `apple-dev-skills:swift-staff-reviewer` as the Agent tool's
 |---|---|
 | `swift-staff-reviewer` | Staff-level review of a Swift/iOS diff — concurrency, lifecycle, platform API misuse, error handling, design; one severity-tagged line per finding |
 
-### collaboration-skills (12) — harness engineering: dispatch, review, ship
+### collaboration-skills (13) — harness engineering: dispatch, review, ship
 
 | Skill | One-liner |
 |---|---|
@@ -123,7 +123,8 @@ dispatch it by name: `apple-dev-skills:swift-staff-reviewer` as the Agent tool's
 | `backlog-routing-by-topic`† | Route stray ideas by topic to the matching spec file's §Backlog |
 | `claude-skill-plugin-packaging` | Distribute/install Claude Code skills — depth-1 rule, plugin + marketplace, install pinned per project, aggregate by reference |
 | `skill-authoring-patterns` | Apple/Swift catalog layer over `superpowers:writing-skills` — router descriptions, bookend sections, two-tier references, evidence-based CR |
-| `github-contribution-workflow` | gh-CLI contribution loop — PRs, issues, GitHub file ops, secrets, contribution-flow repo settings; conventions |
+| `github-contribution-workflow` | gh-CLI contribution loop — PRs, issues, GitHub file ops, secrets; conventions |
+| `github-repo-settings-baseline` | Bring a new or existing repo's settings to its siblings' baseline — merge options, rulesets, access; read a live reference, diff, apply, read back |
 
 † Assumes the `spec-phase-orchestration` doc layout (`design.md` / `plan.md` / `meetings/`).
 
@@ -202,7 +203,7 @@ npx skills add wei18/apple-dev-skills --skill swift6-concurrency
 > **Path C does not include the aggregated externals.** `npx skills` reads this repo's
 > `marketplace.json` / `plugin.json`, but it only follows locally-declared skill paths. It
 > does not fetch the externals' remote `github` / `git-subdir` sources. So the commands above
-> install only the 40 first-party skills — the 7 externals are silently skipped. To
+> install only the 41 first-party skills — the 7 externals are silently skipped. To
 > flat-install the whole catalog (externals included, pulled from their authors' repos):
 
 ```bash

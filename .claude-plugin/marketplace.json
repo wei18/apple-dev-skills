@@ -16,7 +16,7 @@
     {
       "name": "collaboration-skills",
       "source": "./collaboration-skills",
-      "description": "12 first-party AI-agent collaboration & process skills. Invoke explicitly with /collaboration-skills:<skill>.",
+      "description": "13 first-party AI-agent collaboration & process skills. Invoke explicitly with /collaboration-skills:<skill>.",
       "version": "2.2.0",
       "author": { "name": "Wei18" },
       "keywords": ["claude-code", "agent-skills", "ai-agents", "workflow", "collaboration"],

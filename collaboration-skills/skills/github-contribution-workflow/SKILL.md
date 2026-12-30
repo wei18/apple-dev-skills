@@ -1,13 +1,13 @@
 ---
 name: github-contribution-workflow
-description: Drive GitHub contributions through the gh CLI — pull requests, issues, GitHub-side file edits, repo secrets, contribution-flow repo settings, submodule pin bumps. Use when about to run `gh pr create` / `gh pr merge` / `gh pr checks` / `gh issue create` / `gh secret set` / `gh api`, or asked "open a PR", "merge this", "bump the submodule". Does NOT cover pure local git, diff-vs-commit sanity (pr-diff-verification), security repo settings (apple-dev-skills:apple-public-repo-security), worktree conflicts (subagent-conflict-detection), plugin distribution (claude-skill-plugin-packaging).
+description: Drive GitHub contributions through the gh CLI — pull requests, issues, GitHub-side file edits, repo secrets, submodule pin bumps. Use when about to run `gh pr create` / `gh pr merge` / `gh pr checks` / `gh issue create` / `gh secret set` / `gh api`, or asked "open a PR", "merge this", "bump the submodule". Does NOT cover pure local git, diff-vs-commit sanity (pr-diff-verification), merge options, rulesets and branch protection (github-repo-settings-baseline), security repo settings (apple-dev-skills:apple-public-repo-security), worktree conflicts (subagent-conflict-detection), plugin distribution (claude-skill-plugin-packaging).
 ---
 
 # GitHub Contribution Workflow
 
 The `gh`-CLI contribution loop for an agent acting on a GitHub repo: branch →
-commit → PR → CI → merge, plus issues, GitHub-side file ops, repo secrets, and
-contribution-flow repo settings. Encodes conventions that keep an agent's
+commit → PR → CI → merge, plus issues, GitHub-side file ops, and repo secrets.
+Encodes conventions that keep an agent's
 contributions reviewable and consistent. Tool-agnostic in spirit; concrete
 commands are `gh` + `git`.
 
@@ -21,13 +21,14 @@ Claude Code's [Hooks](https://code.claude.com/docs/en/hooks) can intercept and b
 
 - Opening or merging a PR; opening or commenting on an issue.
 - Creating or editing a file *through GitHub* (API / web flow) rather than a local clone.
-- Setting a repo secret or configuring contribution-flow repo settings.
+- Setting a repo secret.
 - Checking CI status before a merge; bumping a submodule pin.
-- User says "open a PR / issue", "merge this", "set the secret", "configure the repo".
+- User says "open a PR / issue", "merge this", "set the secret".
 
 ## Scope — what this does NOT own (route to sibling)
 
 - **Verifying the diff matches the commit's claims** before push/PR → `pr-diff-verification`.
+- **Merge options, rulesets, branch protection, required status checks, access** (setting up a new repo or changing an existing one) → `github-repo-settings-baseline`.
 - **Security repo settings** (Secret Scanning, push protection, gitleaks, `.gitignore` baseline) → `apple-dev-skills:apple-public-repo-security`.
 - **Parallel-session / submodule worktree conflicts** → `subagent-conflict-detection`.
 - **Distributing or installing skill plugins** (marketplace, depth-1 rule) → `claude-skill-plugin-packaging`.
@@ -46,7 +47,6 @@ Claude Code's [Hooks](https://code.claude.com/docs/en/hooks) can intercept and b
 | Edit an existing file via GitHub | Same, plus `-f sha=<current-blob-sha>` (from a prior `GET` on the same path) — omitting it on an update fails with 422 |
 | Set a repo secret | `gh secret set <NAME> --repo <o/r>` (interactive paste; see Conventions) |
 | List secrets | `gh secret list --repo <o/r>` (names only; values are write-only) |
-| Configure merge / branch protection | `gh api -X PATCH repos/<o/r> -F allow_squash_merge=true -F delete_branch_on_merge=true` ; `gh api -X PUT repos/<o/r>/branches/<b>/protection …` |
 
 ## Conventions
 
@@ -63,12 +63,13 @@ Claude Code's [Hooks](https://code.claude.com/docs/en/hooks) can intercept and b
 - **`--no-verify`**: allowed ONLY for a commit with **no code and no secrets** (a submodule-pin bump, a `.gitmodules`/config-only change) when the repo's pre-commit gate is heavy and times out. `git commit --no-verify` skips both the pre-commit **and** commit-msg hooks (a commitlint-style message check is bypassed too — double-check the message format by hand); `git push --no-verify` separately skips pre-push. Never use either for code or content commits — those must pass the hooks.
 - **Shared repo / submodule**: edit via an isolated worktree branched from `origin/main` + PR, never in place — see `subagent-conflict-detection`.
 
-## Repo settings (contribution-flow only)
+## Repo settings
 
-This skill owns the *contribution-flow* repo config: merge-button policy
-(`allow_squash_merge`, `delete_branch_on_merge`), branch protection requiring CI,
-required status checks, and labels. **Security settings (Secret Scanning, push
-protection) are owned by `apple-dev-skills:apple-public-repo-security`** — set them there, not here.
+This skill reads a repository's settings (which merge methods are allowed, whether
+head branches are deleted) and follows them; it does not change them. Merge-button
+policy, rulesets, branch protection, required status checks and access →
+`github-repo-settings-baseline`. Secret Scanning and push protection →
+`apple-dev-skills:apple-public-repo-security`.
 
 ## Common Mistakes
 
@@ -78,7 +79,7 @@ protection) are owned by `apple-dev-skills:apple-public-repo-security`** — set
 4. **Editing a shared repo / submodule in place** — two writers clobber each other; use a worktree + PR.
 5. **`--no-verify` on a code/content commit** — bypasses the gate that protects the repo. Reserve it for no-code/no-secret commits only.
 6. **Hand-editing a submodule's checked-out files from the parent repo** — bump the pin instead (`git update-index --cacheinfo`), and land the submodule's own change via its own PR.
-7. **Duplicating a sibling's job** — re-doing diff verification, security settings, or worktree conflict checks here instead of routing to the owning skill.
+7. **Duplicating a sibling's job** — re-doing diff verification, repo or security settings, or worktree conflict checks here instead of routing to the owning skill.
 
 ## Review Checklist
 
@@ -95,6 +96,7 @@ protection) are owned by `apple-dev-skills:apple-public-repo-security`** — set
 ## Related skills
 
 - `pr-diff-verification` — verify `git show --stat --summary HEAD` matches the commit's claims before push/PR.
+- `github-repo-settings-baseline` — merge options, rulesets, branch protection and access of a new or existing repo.
 - `apple-dev-skills:apple-public-repo-security` — security repo settings + secret-leak prevention.
 - `subagent-conflict-detection` — worktree + PR flow for parallel sessions / submodules.
 - `claude-skill-plugin-packaging` — distributing/installing skill plugins.

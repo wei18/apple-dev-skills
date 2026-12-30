@@ -24,7 +24,7 @@ Claude Codeのsession内で実行します。
 ```
 /plugin marketplace add wei18/apple-dev-skills
 /plugin install apple-dev-skills@apple-dev-skills          # 28 Apple/Swift skills
-/plugin install collaboration-skills@apple-dev-skills      # 12 harness-engineering skills
+/plugin install collaboration-skills@apple-dev-skills      # 13 harness-engineering skills
 ```
 
 インストールするたびに詳細ペインが開きます——**User**スコープを選んでください。形式は
@@ -48,13 +48,13 @@ Claude Codeのsession内で実行します。
 `/apple-dev-skills:swift6-concurrency`。`/skills`でインストール済みのスキル一覧と、それぞれが
 どのプラグイン由来かを確認できます。
 
-> 両方のプラグインをインストールすると、ファーストパーティの説明文が全40件——5,000
+> 両方のプラグインをインストールすると、ファーストパーティの説明文が全41件——5,000
 > トークン超——読み込まれます。これはデフォルトの1%スキル一覧予算（200kコンテキストモデルで
 > 2,000トークン）の約3倍で、外部プラグインを含めない数字です。スキル一覧の予算はcontext
 > windowの1%です（1Mコンテキストモデルなら約10,000トークンで、ファーストパーティの2プラグインだけなら
 > 収まります——ただし外部プラグインや自分のスキルも同じ予算を共有します）。溢れると、Claude Codeは呼び出し頻度が低いスキルから順に説明文を落とし
 > ます。実際には、まだ呼び出し履歴のない新しくインストールしたスキルがそれに当たりがちです。`/doctor`で一覧のコストを確認し、
-> 厳しければ`skillListingBudgetFraction`（例：200kコンテキストモデルなら`0.04`——この40件の名前と説明文だけで`0.03`をわずかに超えます）を上げるか、使わないpluginを
+> 厳しければ`skillListingBudgetFraction`（例：200kコンテキストモデルなら`0.04`——この41件の名前と説明文だけで`0.03`をわずかに超えます）を上げるか、使わないpluginを
 > `/plugin`から無効化してください。
 
 ## カタログ
@@ -112,7 +112,7 @@ Claude Codeのsession内で実行します。
 |---|---|
 | `swift-staff-reviewer` | Staffレベルで Swift/iOS の diff をレビュー —— concurrency、ライフサイクル、プラットフォームAPIの誤用、エラー処理、設計；指摘1件につき1行、重大度付き |
 
-### collaboration-skills（12）—— harness engineering：ディスパッチ、レビュー、リリース
+### collaboration-skills（13）—— harness engineering：ディスパッチ、レビュー、リリース
 
 | Skill | 一言でいうと |
 |---|---|
@@ -127,7 +127,8 @@ Claude Codeのsession内で実行します。
 | `backlog-routing-by-topic`† | 散発的なアイデアをトピックごとに対応するspecファイルの§Backlogへ振り分け |
 | `claude-skill-plugin-packaging` | Claude Codeスキルの配布／インストール——depth-1ルール、plugin + marketplace、プロジェクト単位で固定インストール、参照による集約 |
 | `skill-authoring-patterns` | `superpowers:writing-skills`の上に重なるApple/Swiftカタログ層——routerの説明文、bookendセクション、二層のreferences、エビデンスベースのCR |
-| `github-contribution-workflow` | gh-CLIによるコントリビューションループ——PR、issue、GitHubファイル操作、secrets、コントリビューションフローのrepo設定；規約 |
+| `github-contribution-workflow` | gh-CLIによるコントリビューションループ——PR、issue、GitHubファイル操作、secrets；規約 |
+| `github-repo-settings-baseline` | 新規または既存のrepoの設定を同系統のrepoの基準に合わせる——mergeオプション、rulesets、アクセス権；参照repoの現状を読み、差分を出し、適用し、読み戻して確認 |
 
 † `spec-phase-orchestration`のドキュメント構成（`design.md` / `plan.md` / `meetings/`）を前提とします。
 
@@ -208,7 +209,7 @@ npx skills add wei18/apple-dev-skills --skill swift6-concurrency
 > **経路Cには集約された外部プラグインは含まれません。** `npx skills`はこのrepoの
 > `marketplace.json` / `plugin.json`を読み込みますが、ローカルで宣言されたスキルのパスしか
 > 辿りません。外部プラグインのリモートの`github` / `git-subdir`ソースは取得しません。その
-> ため上記のコマンドは40のファーストパーティスキルしかインストールしません——7つの外部
+> ため上記のコマンドは41のファーストパーティスキルしかインストールしません——7つの外部
 > プラグインは黙って読み飛ばされます。カタログ全体（外部プラグインを含め、著者のrepoから
 > 取得）をフラットにインストールするには：
 
@@ -236,4 +237,4 @@ scripts/install-flat.sh --dry-run   # preview the `npx skills add` commands
 `docs/superpowers/`にありました——現在は廃止され、git履歴として保存されています。
 `git log -- docs/`で見つけることができます。MIT——[LICENSE](LICENSE)を参照してください。
 
-<!-- src-sha: 1d263ebe89fcdfc0e3753303db4ee428d2762062 -->
+<!-- src-sha: 03b19d1df7b9d8603ccc128d48f394f2cce36f37 -->
