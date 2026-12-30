@@ -20,7 +20,7 @@ Claude Code 本身 —— 调度、审查、交付）。每一支技能都是带
 ```
 /plugin marketplace add wei18/apple-dev-skills
 /plugin install apple-dev-skills@apple-dev-skills          # 28 Apple/Swift skills
-/plugin install collaboration-skills@apple-dev-skills      # 12 harness-engineering skills
+/plugin install collaboration-skills@apple-dev-skills      # 13 harness-engineering skills
 ```
 
 每次安装都会打开一个详情面板 —— 选 **User** scope。格式是 `plugin@marketplace`；这个
@@ -41,12 +41,12 @@ marketplace 刚好跟它第一个 plugin 同名。
 要指定某一个，用它的 slash command：`/apple-dev-skills:swift6-concurrency`。`/skills` 会列出
 已安装的全部技能，以及每一个来自哪个 plugin。
 
-> 两个 plugin 一起装，会加载全部 40 条第一方描述 —— 超过 5,000 tokens，约是默认 1% 技能清单
+> 两个 plugin 一起装，会加载全部 41 条第一方描述 —— 超过 5,000 tokens，约是默认 1% 技能清单
 > 预算（200k context 模型下是 2,000 tokens）的 3 倍，还没算外部 plugin。技能清单预算是
 > context window 的 1%（1M context 模型约 10,000 tokens，光装两个第一方 plugin 放得下 ——
 > 但外部 plugin 与你自己的技能也共用这份预算）；超支时 Claude Code 会从最少被调用的技能开始砍描述；实务上通常
 > 就是还没有调用记录的新安装技能。执行 `/doctor` 检查清单成本，太吃紧就调高 `skillListingBudgetFraction`
-> （例如 200k context 模型设 `0.04` —— 光这 40 个的名称加描述就略超过 `0.03`），或通过 `/plugin` 禁用不想用的 plugin。
+> （例如 200k context 模型设 `0.04` —— 光这 41 个的名称加描述就略超过 `0.03`），或通过 `/plugin` 禁用不想用的 plugin。
 
 ## 目录
 
@@ -102,7 +102,7 @@ marketplace 刚好跟它第一个 plugin 同名。
 |---|---|
 | `swift-staff-reviewer` | Staff 级别的 Swift/iOS diff 审查 —— concurrency、生命周期、平台 API 误用、错误处理、设计；每个问题一行，标注严重度 |
 
-### collaboration-skills（12）—— harness engineering：调度、审查、交付
+### collaboration-skills（13）—— harness engineering：调度、审查、交付
 
 | Skill | 一句话说明 |
 |---|---|
@@ -117,7 +117,8 @@ marketplace 刚好跟它第一个 plugin 同名。
 | `backlog-routing-by-topic`† | 依主题把零散点子路由到对应 spec 文件的 §Backlog |
 | `claude-skill-plugin-packaging` | 发布／安装 Claude Code 技能 —— depth-1 规则、plugin + marketplace、按项目钉版安装、以引用方式汇总 |
 | `skill-authoring-patterns` | 叠在 `superpowers:writing-skills` 之上的 Apple/Swift 目录层 —— router 描述、bookend 段落、两层式 references、证据导向 CR |
-| `github-contribution-workflow` | gh-CLI 贡献循环 —— PR、issue、GitHub 文件操作、secrets、贡献流程的 repo 设置；惯例 |
+| `github-contribution-workflow` | gh-CLI 贡献循环 —— PR、issue、GitHub 文件操作、secrets；惯例 |
+| `github-repo-settings-baseline` | 把新建或已有 repo 的设置调到和同组 repo 一致 —— merge 选项、rulesets、访问权限；读取参考 repo 的现状、比对、应用、读回确认 |
 
 † 需要 `spec-phase-orchestration` 的文档版型（`design.md` / `plan.md` / `meetings/`）。
 
@@ -191,7 +192,7 @@ npx skills add wei18/apple-dev-skills --skill swift6-concurrency
 
 > **路径 C 不包含汇总而来的外部 plugin。** `npx skills` 会读取本 repo 的
 > `marketplace.json` / `plugin.json`，但只跟随本地声明的技能路径。它不会抓取外部
-> plugin 的远端 `github` / `git-subdir` 来源。所以上述指令只会安装 40 个第一方技能 ——
+> plugin 的远端 `github` / `git-subdir` 来源。所以上述指令只会安装 41 个第一方技能 ——
 > 7 个外部 plugin 会被静默跳过。若要平铺安装整份目录（含外部 plugin，从原作者的 repo 拉取）：
 
 ```bash
@@ -214,4 +215,4 @@ scripts/install-flat.sh --dry-run   # preview the `npx skills add` commands
 此处仅以引用方式呈现。催生本 repo 双 plugin 结构的设计 spec 与计划原本放在 `docs/superpowers/`
 —— 已退役、改由 git 历史保存；用 `git log -- docs/` 可以找回。MIT —— 见 [LICENSE](LICENSE)。
 
-<!-- src-sha: 1d263ebe89fcdfc0e3753303db4ee428d2762062 -->
+<!-- src-sha: 03b19d1df7b9d8603ccc128d48f394f2cce36f37 -->
